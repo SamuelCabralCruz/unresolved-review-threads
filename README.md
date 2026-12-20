@@ -32,31 +32,6 @@ GitHub Action to prevent the merge of pull request having unresolved review thre
 
 - Don't forget to enforce the check in your branch rule settings
 
-## Probot/Settings
-
-If you use [probot/settings](https://github.com/probot/settings) to configure your repository, you should edit your `settings.yml` with something similar to the following.
-
-  ```yaml
-  labels:
-    - name: unresolvedThreads
-      color: '#333333'
-      description: Add or remove this label to manually trigger UnresolvedReviewThreads check.
-    - name: ignoreUnresolved
-      color: '#333333'
-      description: Indicate to skip the unresolved review threads check on a specific pull request.
-
-  branches:
-    - name: main
-      protection:
-        required_status_checks:
-          strict: true
-          contexts: ['Unresolved Review Threads']
-        enforce_admins: true
-        required_signatures: true
-        required_linear_history: true
-        restrictions: null
-  ```
-
 ## Inputs
 
 - `unresolvedLabel`: Specify the name of the label to mark a pull request having unresolved review threads.
